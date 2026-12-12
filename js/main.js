@@ -1,43 +1,38 @@
 'use strict';
-const orderDialog = document.getElementById('order-dialog');
-const selectedProductInput = document.getElementById('selected-product');
-const successMessage = document.getElementById('success-message');
-document.querySelectorAll('.product-card__button').forEach(button => {
-  button.addEventListener('click', () => {
-    selectedProductInput.value = button.dataset.product;
-    successMessage.hidden = true;
-    orderDialog.showModal();
-  });
-});
-document.getElementById('close-order-dialog')?.addEventListener('click', () => orderDialog.close());
-document.querySelectorAll('.order-form').forEach(form => {
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const controls = Array.from(form.elements).filter(control => control.willValidate);
-    controls.forEach(control => control.toggleAttribute('data-checked', true));
-    controls.forEach(control => control.setAttribute('aria-invalid', String(!control.checkValidity())));
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    form.reset();
-    controls.forEach(control => control.removeAttribute('aria-invalid'));
-    if (orderDialog.open) orderDialog.close();
-    successMessage.hidden = false;
-    successMessage.scrollIntoView({ block: 'nearest' });
-  });
-  form.addEventListener('input', event => {
-    if (event.target.hasAttribute('aria-invalid')) event.target.setAttribute('aria-invalid', String(!event.target.checkValidity()));
-  });
-  form.addEventListener('reset', () => form.querySelectorAll('[aria-invalid]').forEach(control => control.removeAttribute('aria-invalid')));
-});
-const filtersForm = document.getElementById('filters-form');
-function applyFilters(reset = false) {
-  const category = reset ? 'all' : filtersForm.elements.category.value;
-  const max = reset || filtersForm.elements.price.value === '' ? Infinity : Number(filtersForm.elements.price.value);
-  let count = 0;
-  document.querySelectorAll('.catalog-products .product-card').forEach(card => {
-    card.hidden = !((category === 'all' || card.dataset.category === category) && Number(card.dataset.price) <= max);
-    if (!card.hidden) count += 1;
-  });
-  document.getElementById('filter-count').textContent = 'Найдено товаров: ' + count;
+
+function formatPrice(price) {
+  return new Intl.NumberFormat('ru-RU', {
+    style: 'currency', currency: 'RUB', maximumFractionDigits: 2
+  }).format(price);
 }
-filtersForm?.addEventListener('submit', event => { event.preventDefault(); applyFilters(); });
-filtersForm?.addEventListener('reset', () => applyFilters(true));
+
+function calculateDiscount(price, discountPercent) {
+  return Math.round(price * discountPercent) / 100;
+}
+
+function calculateFinalPrice(price, discountPercent) {
+  return Math.round((price - calculateDiscount(price, discountPercent)) * 100) / 100;
+}
+
+function getProductStatus(product) {
+  return product.isAvailable ? 'В наличии' : 'Нет в наличии';
+}
+
+function createProductSummary(product) {
+  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
+  const status = getProductStatus(product);
+  return `${product.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
+}
+
+let discountValue = calculateDiscount(product.price, product.discountPercent);
+const productSummary = createProductSummary(product);
+console.log('Файл main.js подключён');
+console.table(product);
+console.log('Тип цены:', typeof product.price, 'Тип наличия:', typeof product.isAvailable);
+console.log('Скидка:', discountValue, 'Итог:', calculateFinalPrice(product.price, product.discountPercent));
+console.log(productSummary);
+
+const messageElement = document.querySelector('.js-message');
+const productOutputElement = document.querySelector('.product-output');
+if (messageElement) messageElement.textContent = 'JavaScript подключён. Данные и функции работают.';
+if (productOutputElement) productOutputElement.textContent = productSummary;
