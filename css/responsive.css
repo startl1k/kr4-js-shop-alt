@@ -58,3 +58,5 @@
 /* Доступность: skip link появляется при фокусе, а не скрывается display:none. */
 .skip-link { position: absolute; left: 16px; top: -100px; z-index: 100; padding: 12px 20px; background: white; color: #003f86; border: 2px solid currentColor; }
 .skip-link:focus { top: 8px; }
+
+.product-output { padding: 16px; overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: #f9fafb; background: #111827; border-radius: 8px; }
