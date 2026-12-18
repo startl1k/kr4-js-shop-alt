@@ -30,7 +30,12 @@ for (const name of pages) {
       assert.ok(content.includes(`id="${fragment}"`), `${name}: missing anchor ${url}`);
     }
   }
-  console.log(`PASS ${name}: metadata, IDs, labels, links, resources`);
+  const scripts = [...html.matchAll(/<script\b([^>]*)><\/script>/g)];
+  assert.deepEqual(scripts.map(([, attrs]) => attrs.match(/src="([^"]+)"/)?.[1]),
+    ['data', 'functions', 'cart', 'catalog', 'modal', 'validation', 'main'].map(file => `js/${file}.js`),
+    `${name}: script dependency order`);
+  assert.ok(scripts.every(([, attrs]) => /\bdefer\b/.test(attrs)), `${name}: deferred scripts`);
+  console.log(`PASS ${name}: metadata, IDs, labels, links, resources, script order`);
 }
 for (const name of fs.readdirSync(path.join(root, 'js')).filter(name => name.endsWith('.js'))) {
   new vm.Script(fs.readFileSync(path.join(root, 'js', name), 'utf8'), { filename: name });

@@ -1,0 +1,12 @@
+{
+  "name": "kr4-js-shop-alt",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Статический учебный магазин на HTML, CSS и JavaScript",
+  "scripts": {
+    "start": "node tests/serve.cjs",
+    "test": "node tests/check.cjs && node tests/functions.cjs",
+    "test:e2e": "node tests/browser.cjs"
+  },
+  "devDependencies": { "@playwright/test": "^1.57.0" }
+}

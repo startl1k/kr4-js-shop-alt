@@ -1,38 +1,34 @@
 'use strict';
-
-function formatPrice(price) {
-  return new Intl.NumberFormat('ru-RU', {
-    style: 'currency', currency: 'RUB', maximumFractionDigits: 2
-  }).format(price);
+function initTheme() {
+  const button = document.querySelector('#theme-toggle');
+  let dark = readStore('theme', 'light') === 'dark';
+  const apply = () => {
+    document.body.classList.toggle('dark', dark);
+    button.setAttribute('aria-pressed', String(dark));
+    button.textContent = dark ? 'Светлая тема' : 'Тёмная тема';
+  };
+  if (!button) return;
+  button.addEventListener('click', () => { dark = !dark; apply(); saveStore('theme', dark ? 'dark' : 'light'); });
+  apply();
 }
-
-function calculateDiscount(price, discountPercent) {
-  return Math.round(price * discountPercent) / 100;
-}
-
-function calculateFinalPrice(price, discountPercent) {
-  return Math.round((price - calculateDiscount(price, discountPercent)) * 100) / 100;
-}
-
-function getProductStatus(product) {
-  return product.isAvailable ? 'В наличии' : 'Нет в наличии';
-}
-
-function createProductSummary(product) {
-  const finalPrice = calculateFinalPrice(product.price, product.discountPercent);
-  const status = getProductStatus(product);
-  return `${product.title}: ${formatPrice(finalPrice)}. Статус: ${status}.`;
-}
-
+initTheme();
+initCatalog();
+initModal();
+initValidation();
+updateCart();
+const message = document.querySelector('.js-message');
+if (message) message.textContent = 'JavaScript подключён. Поиск, корзина и оформление работают без сборки.';
+const output = document.querySelector('.product-output');
+if (output) output.textContent = createProductSummary(product);
+const statistics = document.querySelector('#statistics');
+if (statistics) statistics.textContent = `Товаров: ${products.length}. В наличии: ${countAvailableProducts(products)}. Средняя базовая цена: ${formatPrice(calculateAveragePrice(products))}.`;
+// Examples of the constructs covered in practical classes 15–16.
 let discountValue = calculateDiscount(product.price, product.discountPercent);
-const productSummary = createProductSummary(product);
-console.log('Файл main.js подключён');
-console.table(product);
-console.log('Тип цены:', typeof product.price, 'Тип наличия:', typeof product.isAvailable);
-console.log('Скидка:', discountValue, 'Итог:', calculateFinalPrice(product.price, product.discountPercent));
-console.log(productSummary);
-
-const messageElement = document.querySelector('.js-message');
-const productOutputElement = document.querySelector('.product-output');
-if (messageElement) messageElement.textContent = 'JavaScript подключён. Данные и функции работают.';
-if (productOutputElement) productOutputElement.textContent = productSummary;
+const titles = getProductTitles(products);
+for (let index = 0; index < Math.min(3, titles.length); index += 1) console.log(index + 1, titles[index]);
+console.log('Тип цены:', typeof product.price, 'Тип наличия:', typeof product.isAvailable, 'Скидка:', discountValue);
+console.table(getPreparedProducts(products));
+// Keep simultaneously opened shop tabs consistent with saved cart changes.
+window.addEventListener('storage', event => {
+  if (event.key === null || event.key?.startsWith('kr4-')) location.reload();
+});

@@ -9,6 +9,9 @@ Thumbs.db
 *.log
 
 # Временные файлы
+node_modules/
+test-results/
+playwright-report/
 *.tmp
 *.temp
 

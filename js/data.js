@@ -1,11 +1,149 @@
-'use strict';
-
-const product = {
-  id: 1,
-  title: 'Настольная лампа',
-  category: 'light',
-  price: 2490,
-  discountPercent: 10,
-  rating: 4.7,
-  isAvailable: true
-};
+"use strict";
+const products = [
+  {
+    "id": 1,
+    "title": "Настольная лампа",
+    "category": "light",
+    "price": 2490,
+    "rating": 4.7,
+    "isAvailable": true,
+    "image": "arc-light.svg",
+    "description": "Регулируемый свет для чтения и работы. Компактное основание освобождает место на столе, а направленный свет помогает сосредоточиться.",
+    "feature": "Регулируемый наклон",
+    "discountPercent": 10
+  },
+  {
+    "id": 2,
+    "title": "Блокнот",
+    "category": "stationery",
+    "price": 590,
+    "rating": 4.8,
+    "isAvailable": true,
+    "image": "paper-notes.svg",
+    "description": "Плотная бумага и удобная разметка в точку. Для планов, заметок и идей, которые хочется сохранить.",
+    "feature": "80 листов, формат A5",
+    "discountPercent": 0
+  },
+  {
+    "id": 3,
+    "title": "Термокружка",
+    "category": "accessories",
+    "price": 1290,
+    "rating": 4.6,
+    "isAvailable": true,
+    "image": "warm-cup.svg",
+    "description": "Сохраняет температуру напитка в течение дня. Удобна на рабочем столе и в дороге.",
+    "feature": "Объём 400 мл",
+    "discountPercent": 0
+  },
+  {
+    "id": 4,
+    "title": "Лампа для чтения",
+    "category": "light",
+    "price": 3190,
+    "rating": 4.9,
+    "isAvailable": false,
+    "image": "read-light.svg",
+    "description": "Мягкое направленное освещение для вечернего чтения. Лаконичный силуэт вписывается в домашний кабинет.",
+    "feature": "Тёплый свет",
+    "discountPercent": 0
+  },
+  {
+    "id": 5,
+    "title": "Блокнот для эскизов",
+    "category": "stationery",
+    "price": 890,
+    "rating": 4.8,
+    "isAvailable": true,
+    "image": "sketch-book.svg",
+    "description": "Нелинованные страницы для набросков, схем и свободных заметок. Надёжная обложка защищает записи.",
+    "feature": "Бумага 120 г/м²",
+    "discountPercent": 10
+  },
+  {
+    "id": 6,
+    "title": "Термокружка дорожная",
+    "category": "accessories",
+    "price": 1790,
+    "rating": 4.7,
+    "isAvailable": true,
+    "image": "travel-cup.svg",
+    "description": "Любимый напиток всегда под рукой. Увеличенный объём для длинного рабочего дня.",
+    "feature": "Объём 500 мл",
+    "discountPercent": 0
+  },
+  {
+    "id": 7,
+    "title": "Органайзер для стола",
+    "category": "accessories",
+    "price": 1890,
+    "rating": 4.9,
+    "isAvailable": true,
+    "description": "Деревянный поднос для важных мелочей. Ключи, ручки и наушники наконец находят своё место.",
+    "feature": "Натуральный дуб, 24 × 16 см",
+    "image": "desk-tray.svg",
+    "discountPercent": 0
+  },
+  {
+    "id": 8,
+    "title": "Набор ручек",
+    "category": "stationery",
+    "price": 790,
+    "rating": 4.8,
+    "isAvailable": true,
+    "description": "Три спокойных оттенка и плавная линия письма. Для заметок, которые приятно делать от руки.",
+    "feature": "3 ручки, чёрные чернила, 0,5 мм",
+    "image": "pen-set.svg",
+    "discountPercent": 0
+  },
+  {
+    "id": 9,
+    "title": "Коврик для стола",
+    "category": "accessories",
+    "price": 2190,
+    "rating": 4.9,
+    "isAvailable": true,
+    "description": "Мягкая фактура и тёплый оттенок объединяют рабочее пространство и защищают поверхность стола.",
+    "feature": "Экокожа, 80 × 40 см",
+    "image": "desk-mat.svg",
+    "discountPercent": 10
+  },
+  {
+    "id": 10,
+    "title": "Настольные часы",
+    "category": "decor",
+    "price": 2990,
+    "rating": 4.8,
+    "isAvailable": true,
+    "description": "Время в своём ритме. Бесшумный механизм не отвлекает от мыслей и спокойного отдыха.",
+    "feature": "Бесшумный ход, диаметр 20 см",
+    "image": "clock.svg",
+    "discountPercent": 0
+  },
+  {
+    "id": 11,
+    "title": "Держатели для книг",
+    "category": "accessories",
+    "price": 1590,
+    "rating": 4.7,
+    "isAvailable": true,
+    "description": "Любимые книги всегда рядом. Устойчивая пара держателей для небольшой домашней библиотеки.",
+    "feature": "Металл, комплект из 2 штук",
+    "image": "book-holder.svg",
+    "discountPercent": 0
+  },
+  {
+    "id": 12,
+    "title": "Керамическая ваза",
+    "category": "decor",
+    "price": 1490,
+    "rating": 4.9,
+    "isAvailable": true,
+    "description": "Матовая керамика с живой фактурой. Для сухоцветов, одной веточки или просто красивой паузы.",
+    "feature": "Ручная фактура, высота 18 см",
+    "image": "vase.svg",
+    "discountPercent": 0
+  }
+];
+const product = products[0];
+const categories = {light:"Освещение",stationery:"Канцелярия",accessories:"Аксессуары",decor:"Декор"};
